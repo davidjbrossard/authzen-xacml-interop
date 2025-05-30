@@ -1,0 +1,161 @@
+{
+  "response": {
+    "apply": {
+      "function": "or",
+      "returnType": "boolean",
+      "arguments": [
+        {
+          "apply": {
+            "function": "anyOf",
+            "returnType": "boolean",
+            "arguments": [
+              {
+                "functionElement": {
+                  "name": "equal",
+                  "returnType": "boolean"
+                }
+              },
+              {
+                "constant": {
+                  "value": "admin",
+                  "type": "string"
+                }
+              },
+              {
+                "attributeDesignator": {
+                  "attributeName": "AccessSubject.custom.role",
+                  "type": "list",
+                  "listOf": "string"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "apply": {
+            "function": "and",
+            "returnType": "boolean",
+            "arguments": [
+              {
+                "apply": {
+                  "function": "anyOf",
+                  "returnType": "boolean",
+                  "arguments": [
+                    {
+                      "functionElement": {
+                        "name": "equal",
+                        "returnType": "boolean"
+                      }
+                    },
+                    {
+                      "constant": {
+                        "value": "GET",
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "attributeDesignator": {
+                        "attributeName": "Action.request.method",
+                        "type": "list",
+                        "listOf": "string"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "apply": {
+                  "function": "anyOf",
+                  "returnType": "boolean",
+                  "arguments": [
+                    {
+                      "functionElement": {
+                        "name": "startsWith",
+                        "returnType": "boolean"
+                      }
+                    },
+                    {
+                      "constant": {
+                        "value": "/test",
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "attributeDesignator": {
+                        "attributeName": "Resource.request.pathname",
+                        "type": "list",
+                        "listOf": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "apply": {
+            "function": "and",
+            "returnType": "boolean",
+            "arguments": [
+              {
+                "apply": {
+                  "function": "anyOf",
+                  "returnType": "boolean",
+                  "arguments": [
+                    {
+                      "functionElement": {
+                        "name": "startsWith",
+                        "returnType": "boolean"
+                      }
+                    },
+                    {
+                      "constant": {
+                        "value": "/test",
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "attributeDesignator": {
+                        "attributeName": "Resource.request.pathname",
+                        "type": "list",
+                        "listOf": "string"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "apply": {
+                  "function": "anyOf",
+                  "returnType": "boolean",
+                  "arguments": [
+                    {
+                      "functionElement": {
+                        "name": "equal",
+                        "returnType": "boolean"
+                      }
+                    },
+                    {
+                      "constant": {
+                        "value": "POST",
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "attributeDesignator": {
+                        "attributeName": "Action.request.method",
+                        "type": "list",
+                        "listOf": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

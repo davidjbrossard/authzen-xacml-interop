@@ -1,0 +1,15 @@
+{
+  "tables": {
+    "subject": "user",
+    "resource": "Record"
+  },
+  "fields": {
+    "default_id_column": "id",
+    "user.department": "department",
+    "user.role": "role",
+    "user.name": "id",
+    "record.owner" : "ownerId",
+    "record.recordId": "id",
+    "record.department": "department"
+  }
+}

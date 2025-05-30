@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns="http://www.axiomatics.com/attributeconnector/parser/json/configuration" identifier="authzen_search_user_data">
+  <source>
+    <json>
+  [{
+    "id": "alice",
+    "role": "manager",
+    "department": "Sales"
+  },
+  {
+    "id": "bob",
+    "role": "employee",
+    "department": "Legal"
+  },
+  {
+    "id": "carol",
+    "role": "contractor",
+    "department": "Legal"
+  },
+  {
+    "id": "dan",
+    "role": "manager",
+    "department": "Finance"
+  },
+  {
+    "id": "erin",
+    "role": "employee",
+    "department": "Finance"
+  },
+  {
+    "id": "felix",
+    "role": "contractor",
+    "department": "Accounting"
+  }]
+    </json>
+  </source>
+  <mapping>
+    <xacmlAttribute Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="user.role" DataType="http://www.w3.org/2001/XMLSchema#string"/>
+    <jsonPath>$[?(@.id == '##1##')].role</jsonPath>
+    <key>
+      <xacmlAttribute Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="user.name" DataType="http://www.w3.org/2001/XMLSchema#string"/>
+    </key>
+  </mapping>
+  <mapping>
+    <xacmlAttribute Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="user.department" DataType="http://www.w3.org/2001/XMLSchema#string"/>
+    <jsonPath>$[?(@.id == '##1##')].department</jsonPath>
+    <key>
+      <xacmlAttribute Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" AttributeId="user.name" DataType="http://www.w3.org/2001/XMLSchema#string"/>
+    </key>
+  </mapping>
+
+</configuration>

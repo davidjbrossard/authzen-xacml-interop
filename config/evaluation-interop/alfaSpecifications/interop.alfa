@@ -51,7 +51,7 @@ policyset main{
 			rule editorAndOwnerAllowed{ 
 				permit
 				target clause stringEqualIgnoreCase("editor", user.role)
-				condition anyOfAny(function[stringEqualIgnoreCase], todo.owner, user.email)
+				condition todo.owner == user.email
 			}
 		} //delete
 	} //todo

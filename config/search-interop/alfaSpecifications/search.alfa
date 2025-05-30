@@ -1,0 +1,108 @@
+/**
+ *
+
+
+
+
+
+a user can delete any record they own
+ */
+namespace authzen.search{
+    policyset record{
+        target clause objectType == "record"
+        apply firstApplicable
+        policy viewRecord{
+            target clause action.name == "view"
+            apply firstApplicable
+            /**
+             *a user can view any record they own
+             * a user can view any record in their department
+             */
+            rule ownersAndDepartments{
+                permit
+                condition record.owner == user.name || user.department == record.department
+            }
+            /*
+             * a manager can view any record
+             */
+            rule managers{
+                permit
+                target clause user.role == "manager"
+            }
+        }
+        policy editRecord{
+            target clause action.name == "edit"
+            apply firstApplicable
+            /**
+             * a user can edit any record they own
+             */
+            rule owners{
+                permit
+                condition record.owner == user.name
+            }
+            /**
+             * a manager can edit any record in their department
+             */
+            rule managers{
+                permit
+                target clause user.role == "manager"
+                condition user.department == record.department
+            }
+        }
+        policy deleteRecord{
+            target clause action.name == "delete"
+            apply firstApplicable
+            editRecord.owners
+        }
+    }
+
+    namespace action{
+        attribute name {
+            id = "action.name"
+            type = string
+            category = actionCat
+        }
+    }
+
+    attribute objectType {
+        id = "object.objectType"
+        type = string
+        category = resourceCat
+    }
+
+    namespace record{
+        attribute owner {
+            id = "record.owner"
+            type = string
+            category = resourceCat
+        }
+        attribute recordId {
+            id = "record.recordId"
+            type = string
+            category = resourceCat
+        }
+        attribute department {
+            id = "record.department"
+            type = string
+            category = resourceCat
+        }
+    }
+
+    namespace user{
+        attribute name {
+            id = "user.name"
+            type = string
+            category = subjectCat
+        }
+        attribute role {
+            id = "user.role"
+            type = string
+            category = subjectCat
+        }
+        attribute department {
+            id = "user.department"
+            type = string
+            category = subjectCat
+        }
+    }
+}

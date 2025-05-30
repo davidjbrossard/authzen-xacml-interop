@@ -1,0 +1,32 @@
+action.name:
+  xacmlId: action.name
+  category: Action
+  datatype: string 
+object.objectType:
+  xacmlId: object.objectType
+  category: Resource
+  datatype: string
+record.recordId:
+  xacmlId: record.recordId
+  category: Resource
+  datatype: string
+record.owner:
+  xacmlId: record.owner
+  category: Resource
+  datatype: string
+record.department:
+  xacmlId: record.department
+  category: Resource
+  datatype: string
+user.name:
+  xacmlId: user.name
+  category: AccessSubject
+  datatype: string
+user.role:
+  xacmlId: user.role
+  category: AccessSubject
+  datatype: string
+user.department:
+  xacmlId: user.department
+  category: AccessSubject
+  datatype: string

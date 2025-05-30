@@ -1,0 +1,7 @@
+{
+  "action.name": "action.name",
+  "resource.type": "object.objectType",
+  "resource.id": "record.recordId",
+  "subject.type": "user.type",
+  "subject.id": "user.name"
+}

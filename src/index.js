@@ -96,7 +96,7 @@ async function metadataHandler(req, res) {
   console.log('Entering AuthZEN XACML Proxy - Metadata Request');
   // 1. Prepare the metadata response
   const hostname = req.headers.host; // Retrieve hostname from request headers
-  const protocol = req.protocol; // Retrieve protocol (http or https)
+  const protocol = 'https'; // Retrieve protocol (http or https)
   const baseUrl = `${protocol}://${hostname}`;
 
   const metadata = {
@@ -105,6 +105,7 @@ async function metadataHandler(req, res) {
     access_evaluations_endpoint: `${baseUrl}/access/v1/evaluations`, // Use dynamic base URL
     search_subject_endpoint: `${baseUrl}/access/v1/search/subject`, // Use dynamic base URL
     search_resource_endpoint: `${baseUrl}/access/v1/search/resource`, // Use dynamic base URL
+    search_action_endpoint: `${baseUrl}/access/v1/search/action`, // Use dynamic base URL
   };
   // 2. Send the metadata response
   res.status(200).contentType('application/json').send(metadata);

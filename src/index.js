@@ -90,6 +90,26 @@ app.post('/access/v1/search/subject', searchHandler);
 app.post('/access/v1/search/action', searchHandler);
 app.post('/access/v1/search/resource', searchHandler);
 
+app.get('/.well-known/authzen-configuration', metadataHandler);
+
+async function metadataHandler(req, res) {
+  console.log('Entering AuthZEN XACML Proxy - Metadata Request');
+  // 1. Prepare the metadata response
+  const hostname = req.headers.host; // Retrieve hostname from request headers
+  const protocol = req.protocol; // Retrieve protocol (http or https)
+  const baseUrl = `${protocol}://${hostname}`;
+
+  const metadata = {
+    policy_decision_point: baseUrl, // Use dynamic base URL
+    access_evaluation_endpoint: `${baseUrl}/access/v1/evaluation`, // Use dynamic base URL
+    access_evaluations_endpoint: `${baseUrl}/access/v1/evaluations`, // Use dynamic base URL
+    search_subject_endpoint: `${baseUrl}/access/v1/search/subject`, // Use dynamic base URL
+    search_resource_endpoint: `${baseUrl}/access/v1/search/resource`, // Use dynamic base URL
+  };
+  // 2. Send the metadata response
+  res.status(200).contentType('application/json').send(metadata);
+}
+
 async function evaluationHandler(req, res) {
   await accessSecret();
   console.log('Entering AuthZEN XACML Proxy - Single Request');

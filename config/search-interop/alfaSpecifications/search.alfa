@@ -1,16 +1,30 @@
 /**
- *
-
-
-
-
-
-a user can delete any record they own
+/**
+ * Search Interop Policy Specification
+ * 
+ * This policy specification defines authorization rules for search operations
+ * in a demo app context. It establishes the framework for controlling
+ * access to search functionality and data retrieval based on various attributes
+ * such as user roles, resource types, and contextual conditions.
+ * 
+ * The policy implements ALFA-based authorization decisions for search requests,
+ * ensuring that users can only access and retrieve data they are authorized to see.
+ * 
+ * @namespace authzen.search
+ * @version 1.0
+ * @author AuthZEN ALFA Interop Team
+ * @since 2024
  */
 namespace authzen.search{
+    /**
+     * PolicySet for managing access to records in the search demo.
+     */
     policyset record{
         target clause objectType == "record"
         apply firstApplicable
+        /**
+         * Policy for viewing records.
+         */
         policy viewRecord{
             target clause action.name == "view"
             apply firstApplicable
@@ -30,6 +44,9 @@ namespace authzen.search{
                 target clause user.role == "manager"
             }
         }
+        /**
+        * Policy for editing records.
+        */
         policy editRecord{
             target clause action.name == "edit"
             apply firstApplicable
@@ -49,6 +66,9 @@ namespace authzen.search{
                 condition user.department == record.department
             }
         }
+        /**
+        * Policy for deleting records. This policy is also used in the IdP Token Claims Enrichment Use Case.
+        */
         policy deleteRecord{
             target clause action.name == "delete"
             apply firstApplicable
